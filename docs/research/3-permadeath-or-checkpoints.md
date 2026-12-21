@@ -1,9 +1,7 @@
 # #3: Permadeath or checkpoints?
 
-**Recommendation (not a decision):** Use permadeath for the first playable version. Give the
-presenter a rehearsed seed and a planned failure, then relaunch if time allows. This keeps the score
-to one attempt and makes the failure screen a clear ending. If the talk must show later levels even
-after a mistake, choose level checkpoints instead.
+**Decision open.** The original recommendation was permadeath. The owner asked for alternatives,
+so A and B remain as comparisons, and C through E are additional options, not decisions.
 
 ## Evidence
 
@@ -33,7 +31,7 @@ session, not a test of either proposed failure policy.
 
 ## Option previews
 
-**A. Permadeath (recommended)**
+**A. Permadeath**
 
 ```text
 move -> lantern empty or player dead
@@ -66,9 +64,61 @@ oil rule; a full refill at each level start is a simple proposal, not a guarante
 the budget. A retry is not the last screen, so explicitly revise the score ticket's exit
 condition for this option.
 
+## Additional options
+
+These are proposed rules, not existing behavior or measured talk timings. All three use
+in-memory state only, discard leftover keys on a failure, and count any successful fatal
+move in the turn total. **Read (2026-12-21):** [The score ticket](https://github.com/adamkielar/lanternfall/issues/13)
+asks for depth and turns on the last screen, then exit 0. For any option that resumes play,
+the score ticket should distinguish a recoverable failure from a terminal one.
+
+**C. One level retry per run**
+
+```text
+enter level -> capture level-start state
+first failure anywhere in the run -> spend the retry -> restore level start
+next failure -> show final depth, total turns and retry used -> exit 0
+```
+
+Save the same level-start state as B, including entry oil and level contents, plus one
+run-wide retry flag. Keep deepest depth and total turns across the retry, and show whether
+it was used. For a five-minute talk, this buys one recovery without making every failure
+replayable. It won't help if the restored entry oil is too low to finish the level.
+
+**D. One rescue without rewinding**
+
+```text
+first failure anywhere in the run -> spend the rescue
+     -> stay at the last valid position; restore a fixed oil reserve and health if present
+     -> keep the room as it is; wait for fresh input
+next failure -> show final depth, total turns and rescue used -> exit 0
+```
+
+Keep the live room, consumed pickups, deepest depth and total turns; add a run-wide
+rescue flag rather than a level snapshot. Show rescue use with the score. For the talk,
+this would let the presenter continue from near the failure instead of replaying the room.
+The reserve might still be too small to reach safety, or a death hazard might still block
+the route. Pick a safe recovery position rule and rehearse the reserve on the talk seed.
+
+**E. Scored runs and rehearsal runs**
+
+```text
+launch -> choose scored (default) or rehearsal
+scored failure -> show final depth and total turns -> exit 0
+rehearsal failure -> restore level start -> wait for fresh input
+rehearsal quit -> show depth and turns as practice stats -> exit 0
+```
+
+Store the chosen mode for the run; take B's level-start snapshot only in rehearsal and use
+the agreed entry oil rule. Count all turns in both modes, but label rehearsal throughout
+and keep its totals out of scored results. For a five-minute talk, the presenter can choose
+recovery without changing the default stakes. If the point of the talk is to show a scored
+ending, rehearsal mode won't demonstrate it; the two modes also need separate coverage.
+
 ## Proposed tickets
 
-Both proposals wait for the owner's recorded choice. Implement only the selected path.
+The tickets below cover the two original options. Wait for the owner's recorded choice
+before defining implementation for an additional option or implementing any path.
 
 - **If A: Implement terminal failure and score (existing #13).** Acceptance: lantern exhaustion
   and any implemented death path each show one final screen with the cause, deepest depth and
