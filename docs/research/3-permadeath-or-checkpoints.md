@@ -1,12 +1,16 @@
 # #3: Permadeath or checkpoints?
 
-**Decision open.** The original recommendation was permadeath. The owner asked for alternatives,
-so A and B remain as comparisons, and C through E are additional options, not decisions.
+**Decision open.** Recommend A (permadeath) for the first scored version: it gives the talk an
+explicit ending without a restore path or a second score policy. Consider E only if a timed
+rehearsal shows that restarting would crowd out the descent the presenter wants to show.
 
 ## Evidence
 
-**Read (2026-12-21):** [The owner's issue](https://github.com/adamkielar/lanternfall/issues/3)
+**Read (2026-12-23):** [The owner's issue](https://github.com/adamkielar/lanternfall/issues/3#issue-7107814083)
 asks whether darkness or death ends the run or returns the player to the start of the current level.
+It explicitly asks for a comparison in a five-minute session at a talk. That is the scenario for
+this brief, not a measured runtime or a confirmed schedule for a particular event.
+
 **Read (2026-12-21):** [The current game code](https://github.com/adamkielar/lanternfall/blob/d3836261f0b6f98fd6c171969cfb43f352ae38c3/lanternfall/game.py)
 keeps the room, position and turn count in memory; only successful moves add turns, and the loop
 exits on `q` or EOF. It has no oil, death, level progression, save state or score.
@@ -24,6 +28,18 @@ from a reusable checkpoint. **Read (2026-12-21):**
 [Celeste's developer page](https://maddymakesgamesinc.itch.io/celeste) presents fast respawns as
 a way to keep players moving and learning after a death. These are design precedents, not
 measurements of a Lanternfall talk.
+
+**Read (2026-12-23):** [Supergiant's Hades FAQ](https://www.supergiantgames.com/blog/hades-faq/)
+(updated 2025-07-16) says optional God Mode improves damage resistance and increases it on death.
+For D, the distinction is when help arrives: Lanternfall's proposed rescue would continue the
+current attempt, whereas the precedent supports making failure less punishing through optional aid,
+not the proposed in-place rescue mechanic.
+
+**Read (2026-12-23):** [Motion Twin's Dead Cells update 25 notes](https://dead-cells.com/patchnotes/25)
+document a Training Room for practicing against previously encountered enemies and bosses, and
+optional Aspects that block new Boss Cell unlocks and flawless boss achievements. For E, this
+suggests two separate design choices: let players practice specific encounters and say clearly
+what assisted play doesn't count toward. It doesn't establish how much time E would save.
 
 **Ran (2026-12-21):** `@('ddd','ss','q') | python -B -m lanternfall | Select-String '^turn '`
 printed status lines beginning `turn 0`, `turn 3`, and `turn 5`. That was a baseline movement
@@ -114,6 +130,16 @@ the agreed entry oil rule. Count all turns in both modes, but label rehearsal th
 and keep its totals out of scored results. For a five-minute talk, the presenter can choose
 recovery without changing the default stakes. If the point of the talk is to show a scored
 ending, rehearsal mode won't demonstrate it; the two modes also need separate coverage.
+
+## What to check in rehearsal
+
+Once descent and failure exist, use one fixed seed and plan a route that reaches the next level.
+Time it with narration, then repeat with a deliberate failure after descent. Include the relaunch
+and replay for A; for a recovery option, time how long it takes to regain control and proceed.
+Note whether the audience gets to see descent, the consequence of failure, and the meaning of the
+final score within the issue's five-minute scenario. If A fits, keep the simpler score and state
+rules. If it doesn't, choose between showing a scored ending and showing more of the descent
+before adding a recovery mode. These are proposed checks, not timing results.
 
 ## Proposed tickets
 
