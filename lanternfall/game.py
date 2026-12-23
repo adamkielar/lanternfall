@@ -12,6 +12,7 @@ WALL = "#"
 FLOOR = "."
 PLAYER = "@"
 MOVES = {"w": (0, -1), "a": (-1, 0), "s": (0, 1), "d": (1, 0)}
+KEY_HINTS = ("move: w a s d, then Enter", "quit: q", "help: ?")
 
 
 def starting_map() -> list[str]:
@@ -47,7 +48,7 @@ class Game:
                 cells[self.x] = PLAYER
                 row = "".join(cells)
             lines.append(row)
-        lines.append(f"turn {self.turns}   move: w a s d, then Enter   quit: q")
+        lines.append("   ".join((f"turn {self.turns}", *KEY_HINTS)))
         return "\n".join(lines)
 
 
@@ -58,10 +59,11 @@ def main(keys: TextIO | None = None, out: TextIO | None = None) -> int:
     game = Game()
     print(game.draw(), file=out)
     for line in keys:
-        for key in line.strip().lower():
+        line = line.strip().lower()
+        for key in line:
             if key == "q":
                 return 0
             if key in MOVES:
                 game.step(key)
-        print(game.draw(), file=out)
+        print("\n".join(("Keys", *KEY_HINTS)) if "?" in line else game.draw(), file=out)
     return 0
