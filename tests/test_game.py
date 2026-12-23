@@ -29,6 +29,21 @@ class GameTest(unittest.TestCase):
         self.assertIn("turn 3", out.getvalue())
         self.assertNotIn("turn 4", out.getvalue())
 
+    def test_help_replaces_the_map_for_one_screen_and_costs_no_turn(self):
+        out = io.StringIO()
+        self.assertEqual(main(io.StringIO("d?\n\nq\n"), out), 0)
+        game = Game()
+        initial_map = game.draw() + "\n"
+        game.step("d")
+        resumed_map = game.draw() + "\n"
+        output = out.getvalue()
+        self.assertTrue(output.startswith(initial_map))
+        self.assertTrue(output.endswith(resumed_map))
+        self.assertEqual(
+            output[len(initial_map) : -len(resumed_map)].splitlines(),
+            ["Keys", "move: w a s d, then Enter", "quit: q", "help: ?"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
